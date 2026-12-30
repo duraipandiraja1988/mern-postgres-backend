@@ -22,6 +22,12 @@ app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Backend running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);
-});
+pool
+  .initDb()
+  .then(() => console.log('Database schema ready'))
+  .catch((err) => console.error('Database init failed:', err.message))
+  .finally(() => {
+    app.listen(PORT, () => {
+      console.log(`Backend running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);
+    });
+  });
